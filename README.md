@@ -21,7 +21,8 @@ bun x ts7-lint --fix    # apply the safe rewrites; any bun lint argument passes 
 
 Add a `"ts7-lint": "ts7-lint"` script and run it in CI next to `bun lint`. `ts7-lint` runs
 `bun lint --type-aware` with every built-in rule turned off and exactly these rules turned on,
-so it reports nothing `bun lint` already reports. The repository's `bunfig.toml` still supplies
+so the two checks do not overlap, with one exception: `no-var`, `prefer-rest-params`, `prefer-spread`,
+`prefer-as-const` and `no-namespace` are warnings in `bun lint` and errors here. The repository's `bunfig.toml` still supplies
 `ignorePatterns`, and `bun lint` keeps its own rules there.
 
 `--fix-suggestions` and `--fix-dangerously` apply more rewrites, and three of them need a human
