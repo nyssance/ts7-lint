@@ -11,8 +11,21 @@ ignorePatterns = [
   "**/*.toml",
 ]
 
+[fmt.sortTailwindcss]
+
 [lint]
 typeAware = true
+typeCheck = true
 ignorePatterns = [
+  "**/dist/**",
+  "**/build/**",
+  "**/target/**",
+  "**/coverage/**",
+  "Vendor/**",
+  "vendor/**",
+  "**/src-tauri/gen/**",
   "**/node_modules/**",
 ]
+
+[run]
+bun = true
