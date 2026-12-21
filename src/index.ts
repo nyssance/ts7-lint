@@ -25,8 +25,9 @@ if (import.meta.main) {
   >
   const listing = Bun.spawnSync([process.execPath, "lint", "--no-script", "--rules"], { stderr: "inherit" })
   if (!listing.success) throw new Error("bun lint --rules failed")
-  const listed = pluginsOf(listing.stdout.toString())
-  if (!listed.length) throw new Error("bun lint --rules listed no plugins")
+  // The listing names the hooks rules `react/…`, but they report and are configured as `react-hooks/…`.
+  const listed = [...pluginsOf(listing.stdout.toString()), "react-hooks"]
+  if (listed.length === 1) throw new Error("bun lint --rules listed no plugins")
   // A plugin for another file language (json, markdown) has no wildcard until a config loads it.
   const accepted = await Promise.all(
     listed.map(async (plugin) => {
